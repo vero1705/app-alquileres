@@ -1,0 +1,237 @@
+.calendar-container {
+  width: 100%;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: auto;
+  background-color: var(--surface-color);
+  position: relative;
+  border-radius: 0.5rem;
+}
+
+.calendar-grid {
+  display: inline-flex;
+  flex-direction: column;
+  min-width: 100%;
+  margin-bottom: 2rem;
+}
+
+.grid-row {
+  display: flex;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.grid-cell {
+  height: var(--cell-height);
+  display: flex;
+  align-items: center;
+  border-right: 1px solid var(--border-color);
+  font-size: 0.875rem;
+  position: relative;
+}
+
+.unit-cell {
+  min-width: 120px;
+  width: 120px;
+  padding: 0 1rem;
+  font-weight: 600;
+  background-color: var(--surface-color);
+  z-index: 10;
+}
+
+.fixed-col {
+  position: sticky;
+  left: 0;
+  border-right: 2px solid var(--border-color);
+}
+
+.day-cell {
+  min-width: var(--cell-width);
+  width: var(--cell-width);
+  justify-content: center;
+}
+
+.header-row {
+  position: sticky;
+  top: 0;
+  background-color: var(--surface-color);
+  z-index: 20;
+  font-weight: bold;
+}
+
+.header-row .fixed-col {
+  z-index: 30; /* Keep top-left cell above everything */
+}
+
+.type-cell {
+  background-color: #F3F4F6;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+[data-theme="dark"] .type-cell {
+  background-color: #374151;
+}
+
+.empty-cell {
+  background-color: #F3F4F6;
+}
+
+[data-theme="dark"] .empty-cell {
+  background-color: #374151;
+}
+
+/* Status colors */
+.status-confirmed {
+  background-color: var(--status-confirmed);
+  color: white;
+  border-color: rgba(0,0,0,0.1);
+}
+
+.status-transition {
+  background-color: var(--status-transition);
+  color: white;
+  border-color: rgba(0,0,0,0.1);
+}
+
+.maintenance-cell {
+  background-color: var(--status-unavailable);
+  opacity: 0.8;
+}
+
+.available-cell {
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.available-cell:hover {
+  background-color: #E0E7FF; /* Light indigo */
+}
+
+[data-theme="dark"] .available-cell:hover {
+  background-color: #3730A3;
+}
+
+.hover-text {
+  opacity: 0;
+  color: var(--primary);
+  font-size: 0.75rem;
+}
+
+.available-cell:hover .hover-text {
+  opacity: 1;
+}
+
+.booking-content {
+  width: 100%;
+  padding: 0 0.5rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+  font-weight: 500;
+  font-size: 0.75rem;
+}
+
+.indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  position: absolute;
+}
+
+.early-checkin {
+  background-color: #F59E0B; /* Amber */
+  top: 4px;
+  left: 4px;
+}
+
+.late-checkout {
+  background-color: #3B82F6; /* Blue */
+  bottom: 4px;
+  right: 4px;
+}
+
+/* Month Selector UX */
+.month-selector {
+  display: flex;
+  align-items: center;
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.month-nav-btn {
+  padding: 0.5rem 1rem;
+  background-color: transparent;
+  color: var(--text-main);
+  font-weight: bold;
+  transition: background-color 0.2s;
+}
+
+.month-nav-btn:hover {
+  background-color: #E5E7EB;
+}
+
+.month-select {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-left: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+  background-color: transparent;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  text-align: center;
+}
+
+.month-select:hover {
+  background-color: rgba(0,0,0,0.02);
+}
+
+.only-print {
+  display: none;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+  
+  .print-week {
+    page-break-after: always;
+  }
+  
+  .calendar-grid {
+    display: flex;
+    min-width: unset;
+    width: 100%;
+    margin-bottom: 2rem;
+  }
+
+  .grid-row {
+    width: 100%;
+  }
+
+  .day-cell {
+    min-width: unset;
+    flex: 1;
+  }
+
+  .unit-cell {
+    min-width: 80px;
+    width: 80px;
+  }
+  
+  .only-print {
+    display: block;
+    margin-bottom: 1rem;
+    font-size: 1.25rem;
+    font-weight: bold;
+    text-align: center;
+  }
+}
